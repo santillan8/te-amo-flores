@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>¿Quieres ser mi novia? 💖</title>
+    <link rel="stylesheet" href="style/stysan.css">
+</head>
+<body>
+
+<div class="corazones"></div>
+<div class="brillos"></div>
+
+<div class="card">
+
+    <h1 id="titulo">¿Quieres ser mi novia? 💖</h1>
+
+    <div class="texto" id="textoInicial">
+        Desde que llegaste a mi vida todo es más bonito ✨ <br>
+        Me haces sonreír sin razón 💕 <br>
+        Y mi día mejora solo con pensarte ❤️
+    </div>
+
+    <div class="botones" id="botones">
+        <button id="si">Sí 💘</button>
+        <button id="no">No 😢</button>
+        <div class="mensaje-no" id="mensajeNo"></div>
+    </div>
+
+    <div class="poema-box" id="poemaBox">
+        <div id="poemaTexto"></div>
+        <button id="siguiente">Siguiente →</button>
+    </div>
+
+</div>
+
+<script>
+const siBtn = document.getElementById("si");
+const noBtn = document.getElementById("no");
+const mensajeNo = document.getElementById("mensajeNo");
+const poemaBox = document.getElementById("poemaBox");
+const poemaTexto = document.getElementById("poemaTexto");
+const siguienteBtn = document.getElementById("siguiente");
+const titulo = document.getElementById("titulo");
+const textoInicial = document.getElementById("textoInicial");
+const botones = document.getElementById("botones");
+
+let sizeSi = 1;
+
+/* FRASES BONITAS */
+const frasesNo = [
+"¿Segura? Mi corazón dice que elijas 'Sí' 💖",
+"Creo que tu corazón quería decir que sí 🥰",
+"Prometo hacerte muy feliz 💕",
+"El destino dice que presiones 'Sí' ✨",
+"Vamos… dale una oportunidad al 'Sí' ❤️"
+];
+
+/* POEMAS */
+const poemas = [
+
+`Si el mundo se volviera gris,
+tu risa sería mi color.
+Si el tiempo se detuviera,
+yo elegiría quedarme contigo.
+Porque contigo,
+cada instante se vuelve eterno.`,
+
+`Desde que llegaste a mi vida,
+todo tiene más sentido.
+Tu mirada ilumina mis días,
+y tu sonrisa es mi lugar favorito.
+Eres esa casualidad
+que quiero convertir en destino.`,
+
+`No necesito promesas eternas,
+solo momentos contigo.
+Porque cada segundo a tu lado,
+es el recuerdo más bonito
+que quiero seguir escribiendo.`,
+
+`Tu voz es calma,
+tu abrazo es hogar,
+tu sonrisa es mi paz.
+Y si me preguntas qué quiero,
+quiero todo…
+pero contigo.`
+
+];
+
+let index = 0;
+
+/* BOTÓN NO (SOLO CUANDO SE HACE CLICK) */
+noBtn.addEventListener("click", () => {
+
+    const containerWidth = botones.offsetWidth;
+    const containerHeight = botones.offsetHeight;
+
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const maxX = containerWidth - btnWidth;
+    const maxY = containerHeight - btnHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    mensajeNo.style.display = "block";
+    mensajeNo.innerText = frasesNo[Math.floor(Math.random()*frasesNo.length)];
+
+    sizeSi += 0.15;
+    siBtn.style.transform = `scale(${sizeSi})`;
+});
+
+/* BOTÓN SÍ */
+siBtn.addEventListener("click", () => {
+
+    titulo.style.display = "none";
+    textoInicial.style.display = "none";
+    botones.style.display = "none";
+
+    poemaBox.style.display = "block";
+    poemaTexto.innerText = poemas[index];
+});
+
+/* SIGUIENTE */
+siguienteBtn.addEventListener("click", () => {
+    index = (index + 1) % poemas.length;
+    poemaTexto.innerText = poemas[index];
+});
+
+/* Corazones flotando */
+const contenedor = document.querySelector(".corazones");
+
+setInterval(() => {
+    const corazon = document.createElement("span");
+    corazon.innerHTML = "💖";
+    corazon.classList.add("corazon");
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.animationDuration = (4 + Math.random()*4) + "s";
+    contenedor.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 8000);
+
+}, 300);
+
+/* Brillos */
+const brillos = document.querySelector(".brillos");
+
+setInterval(() => {
+    const brillo = document.createElement("span");
+    brillo.innerHTML = "✨";
+    brillo.classList.add("brillo");
+    brillo.style.left = Math.random() * 100 + "vw";
+    brillo.style.top = Math.random() * 100 + "vh";
+    brillos.appendChild(brillo);
+
+    setTimeout(() => {
+        brillo.remove();
+    }, 2000);
+
+}, 500);
+
+</script>
+
+</body>
+</html>
