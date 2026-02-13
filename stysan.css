@@ -1,0 +1,156 @@
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI', sans-serif;
+    background:linear-gradient(135deg,#ffb6e6,#ff4da6,#ff2e7a);
+    overflow:hidden;
+}
+
+/* Tarjeta */
+.card{
+    width:520px;
+    max-width:90%;
+    padding:50px 35px;
+    border-radius:30px;
+    text-align:center;
+    color:white;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(18px);
+    box-shadow:0 25px 50px rgba(0,0,0,0.3);
+    animation:entrada 1s ease;
+}
+
+@keyframes entrada{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+h1{
+    font-size:34px;
+    margin-bottom:20px;
+}
+
+.texto{
+    font-size:19px;
+    margin-bottom:25px;
+    line-height:1.7;
+}
+
+/* CONTENEDOR IMPORTANTE PARA QUE NO SE SALGA */
+.botones{
+    margin-top:15px;
+    min-height:130px;
+    position:relative;
+}
+
+button{
+    padding:13px 28px;
+    font-size:17px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    transition:0.3s ease;
+    margin:5px;
+}
+
+#si{
+    background:white;
+    color:#ff2e7a;
+    font-weight:bold;
+}
+
+#si:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:#ff2e7a;
+    color:white;
+}
+
+.mensaje-no{
+    margin-top:12px;
+    font-size:17px;
+    font-weight:bold;
+    display:none;
+    color:#fff0f5;
+}
+
+/* Poema */
+.poema-box{
+    display:none;
+    margin-top:15px;
+    animation:fadeIn 0.6s ease;
+}
+
+#poemaTexto{
+    font-size:21px;
+    line-height:2;
+    margin-bottom:25px;
+    text-shadow:0 0 10px rgba(255,255,255,0.4);
+    animation:latido 2s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.02);}
+    100%{transform:scale(1);}
+}
+
+#siguiente{
+    background:white;
+    color:#ff2e7a;
+}
+
+#siguiente:hover{
+    transform:scale(1.05);
+}
+
+/* Corazones */
+.corazones{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.corazon{
+    position:absolute;
+    bottom:-10px;
+    font-size:22px;
+    animation:flotar linear forwards;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(0) scale(0.5); opacity:0;}
+    50%{opacity:1;}
+    100%{transform:translateY(-110vh) scale(1.2); opacity:0;}
+}
+
+/* Brillos */
+.brillos{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.brillo{
+    position:absolute;
+    font-size:18px;
+    animation:parpadeo 2s ease forwards;
+}
+
+@keyframes parpadeo{
+    0%{opacity:0; transform:scale(0.5);}
+    50%{opacity:1;}
+    100%{opacity:0; transform:scale(1.2);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
